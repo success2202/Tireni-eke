@@ -1,21 +1,56 @@
 <IfModule mod_rewrite.c>
-    <IfModule mod_negotiation.c>
-        Options -MultiViews -Indexes
-    </IfModule>
-
     RewriteEngine On
 
-    # Handle Authorization Header
-    RewriteCond %{HTTP:Authorization} .
-    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+    # Block dangerous file extensions
+    RewriteCond %{REQUEST_URI} \.(sql|zip|tar|gz|rar|7z|bz2|env|log|bak)$ [NC]
+    RewriteRule .* - [F,L]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    # Block known malicious scanners
+    RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|masscan|acunetix) [NC]
+    RewriteRule .* - [F,L]
 
-    # Send Requests To Front Controller...
+    # Maintenance mode
+    RewriteCond %{REQUEST_URI} !^/maintenance\.html$ [NC]
+    RewriteRule ^.*$ /maintenance.html [R=503,L]
+
+    # Disable MultiViews
+    <IfModule mod_negotiation.c>
+        Options -MultiViews
+    </IfModule>
+
+    # Laravel Front Controller
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
 </IfModule>
+
+
+
+
+
+
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+
+#     # Block dangerous file extensions
+#     RewriteCond %{REQUEST_URI} \.(sql|zip|tar|gz|rar|7z|bz2|env|log|bak)$ [NC]
+#     RewriteRule .* - [F,L]
+
+#     # Block known malicious scanners
+#     RewriteCond %{HTTP_USER_AGENT} (sqlmap|nikto|masscan|acunetix) [NC]
+#     RewriteRule .* - [F,L]
+
+#     # Disable MultiViews
+#     <IfModule mod_negotiation.c>
+#         Options -MultiViews
+#     </IfModule>
+
+#     # Laravel Front Controller
+#     RewriteCond %{REQUEST_FILENAME} !-d
+#     RewriteCond %{REQUEST_FILENAME} !-f
+#     RewriteRule ^ index.php [L]
+# </IfModule>
+# <Files 403.shtml>
+# order allow,deny
+# allow from all
+# </Files>
