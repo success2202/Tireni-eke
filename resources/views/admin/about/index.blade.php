@@ -19,14 +19,14 @@
                                     <i class="fa fa-ellipsis-v" aria-hidden="true"></i>
                                 </a>
                                 <div class="dropdown-menu dropdown-menu-right">
-                                    <a href="{{route('admin.AboutEdit', encrypt($item->id))}}" class="dropdown-item">Edit</a>
+                                    <a href="{{route('admin.AboutEdit', $item->slug)}}" class="dropdown-item">Edit</a>
                                     @if($item->status == 1) 
-                                    <a  onclick="return confirm('Are you sure?')" href="{{route('admin.AboutDisable', encrypt($item->id))}}" class="dropdown-item">Disabled</a>
+                                    <x-admin-action :action="route('admin.AboutDisable', $item->slug)" confirm="Are you sure?" class="dropdown-item">Disabled</x-admin-action>
 
                                     @else
-                                    <a  onclick="return confirm('Are you sure?')" href="{{route('admin.AboutActivate', encrypt($item->id))}}" class="dropdown-item">Activate</a>
+                                    <x-admin-action :action="route('admin.AboutActivate', $item->slug)" confirm="Are you sure?" class="dropdown-item">Activate</x-admin-action>
                                     @endif
-                                    <a  onclick="return confirm('Are you sure?')" href="{{route('admin.AboutDelete', encrypt($item->id))}}" class="dropdown-item text-danger">Delete</a>
+                                    <x-admin-action :action="route('admin.AboutDelete', $item->slug)" method="DELETE" confirm="Are you sure?" class="dropdown-item text-danger">Delete</x-admin-action>
                                 </div>
                             </div>
                         </div>

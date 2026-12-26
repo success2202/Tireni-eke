@@ -19,8 +19,8 @@
                                
                                 <div class="dropdown-menu dropdown-menu-right">
                                     
-                                    <a href="{{route('admin.PagesEdit', encrypt($page->id))}}" class="dropdown-item">Edit</a>
-                                    <a  onclick="return confirm('Are you sure?')" href="{{route('admin.PagesDelete', encrypt($page->id))}}" class="dropdown-item text-danger">Delete</a>
+                                    <a href="{{route('admin.PagesEdit', $page->slug)}}" class="dropdown-item">Edit</a>
+                                    <x-admin-action :action="route('admin.PagesDelete', $page->slug)" method="DELETE" confirm="Are you sure?" class="dropdown-item text-danger">Delete</x-admin-action>
                                 </div>
                             </div>
                         </div>

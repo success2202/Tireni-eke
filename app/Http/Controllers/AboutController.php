@@ -59,17 +59,17 @@ class AboutController extends Controller
     }
     }
 
-    public function AboutEdit($id){
+    public function AboutEdit($slug){
         return view('admin.about.edit', [
-            'about' => About::where('id', decrypt($id))->first(),
+            'about' => About::where('slug', $slug)->firstOrFail(),
             'latest' => About::latest()->take(5)->get()
         ])
         ->with('bheading', 'Manage About')
         ->with('breadcrumb', 'Edit Blog Post');
     }
 
-    public function AboutUpdate(Request $request, $id){
-        $about = About::whereId(decrypt($id))->first();
+    public function AboutUpdate(Request $request, $slug){
+        $about = About::where('slug', $slug)->firstOrFail();
         try{ 
         if($request->contents){
             $about->contents = $request->contents;
@@ -97,8 +97,8 @@ class AboutController extends Controller
     }
 
 
-    public function AboutDelete($id){
-        $about = About::whereId(decrypt($id))->first();
+    public function AboutDelete($slug){
+        $about = About::where('slug', $slug)->firstOrFail();
         $about->delete();
         Session::flash('alert', 'error');
         Session::flash('message','Page Deleted successfully');

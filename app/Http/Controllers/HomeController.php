@@ -37,11 +37,11 @@ class HomeController extends Controller
      public function ContactForm(Request $request)
 {
     $request->validate([
-            'name'    => 'required',
-            'phone'   => 'required',
-            'email'   => 'required|email',
-            'subject' => 'required',
-            'message' => 'required',
+            'name'    => 'required|string|max:100',
+            'phone'   => 'required|string|max:30',
+            'email'   => 'required|email|max:255',
+            'subject' => 'required|string|max:150',
+            'message' => 'required|string|max:5000',
             'captcha' => 'required|captcha',
         ]);
 

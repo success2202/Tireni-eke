@@ -25,7 +25,7 @@
                     <div class="app-content-overlay"></div>
                     <div class="card card-body app-content-body">
                         <div class="app-lists">
-                            <form action="{{ route('admin.settings.privaprivacyUpdate', encrypt($privacypolicy->id)) }}" method="POST">
+                            <form action="{{ route('admin.settings.privaprivacyUpdate', $privacypolicy->slug) }}" method="POST">
                             @csrf
                             <ul class="list-group list-group-flush">
                                 

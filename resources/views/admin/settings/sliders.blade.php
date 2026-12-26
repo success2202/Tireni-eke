@@ -18,10 +18,10 @@
                     <div class="card">
                         @forelse ($sliders as $ss )
                         <div class="card-body">
-                            <h6 class="card-title"> @if($ss->status == 1) <a href="{{route('admin.sliderDeactivate', encrypt($ss->id))}}" class="badge badge-warning "> Deactivate </a> @else <a href="{{route('admin.sliderActivate', encrypt($ss->id))}}" class="badge badge-success"> Activate </a>@endif
+                            <h6 class="card-title"> @if($ss->status == 1) <x-admin-action :action="route('admin.sliderDeactivate', $ss->slug)" class="badge badge-warning">Deactivate</x-admin-action> @else <x-admin-action :action="route('admin.sliderActivate', $ss->slug)" class="badge badge-success">Activate</x-admin-action>@endif
                             <span style="float:right"> @if($ss->status == 1) <span class="badge badge-success"> Active  </span> @else <span class="badge badge-warning"> Inactive </span>@endif</span> 
-                            &nbsp; &nbsp;  <a  href="{{route('admin.sliderEdit', encrypt($ss->id))}}"  class=" badge badge-info "> Edit Slider</a>
-                          &nbsp; &nbsp;  <a  href="{{route('admin.sliderDelete', encrypt($ss->id))}}" onclick="return confirm('Are you sure, you want to delete this slider')" class="badge badge-danger"> Delete Slider</a>
+                            &nbsp; &nbsp;  <a  href="{{route('admin.sliderEdit', $ss->slug)}}"  class=" badge badge-info "> Edit Slider</a>
+                          &nbsp; &nbsp;  <x-admin-action :action="route('admin.sliderDelete', $ss->slug)" method="DELETE" confirm="Are you sure, you want to delete this slider" class="badge badge-danger">Delete Slider</x-admin-action>
                         </h6>
                             <div class="slider-for">
                                

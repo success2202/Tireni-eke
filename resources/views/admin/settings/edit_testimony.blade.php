@@ -20,7 +20,7 @@
                         <div class="app-lists">
                             <ul class="list-group list-group-flush">
                              
-                                <form action="{{route('admin.settings.updateTestimonial', encrypt($testimonial->id))}}" method="post">
+                                <form action="{{route('admin.settings.updateTestimonial', $testimonial->slug)}}" method="post">
                                     @csrf
                                 <li class="list-group-item">
                                     <div class="flex-grow-1 min-width-0">

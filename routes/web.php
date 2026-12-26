@@ -24,45 +24,43 @@ use Mews\Captcha\Facades\Captcha;
 //     return view('welcome');
 // });
 
-Route::group(['prefix' => 'manage', 'as' => 'admin.'], function(){
-    Route::middleware(['auth'])->group(function(){
+Route::group(['prefix' => 'manage', 'as' => 'admin.', 'middleware' => ['auth']], function(){
     Route::get('/', [AdminDashboardController::class, 'Index'])->name('index');
     Route::get('/index', [AdminDashboardController::class, 'Index'])->name('home');
-});
 
 
 Route::controller(ManagePagesController::class)->group(function(){
         Route::get('/pages', 'Index')->name('manage.pages');
         Route::get('/pages/create/',  'PagesCreate')->name('Pages.Create');
         Route::post('/pages/store/', 'PagesStore')->name('PagesStore');
-        Route::get('/pages/edit/{id}',  'PagesEdit')->name('PagesEdit');
-        Route::post('/pages/update/{id}', 'PagesUpdate')->name('PagesUpdate');
-        Route::get('/pages/delete/{id}',  'PagesDelete')->name('PagesDelete');
-        Route::get('/pages/activate/{id}',  'PagesActivate')->name('PagesActivate');
-        Route::get('/pages/disable/{id}',  'PagesDisable')->name('PagesDisable');
-        Route::get('/pages/submenu/{id}',  'GetSubMenus')->name('page.getSubmenu');
+        Route::get('/pages/edit/{slug}',  'PagesEdit')->name('PagesEdit');
+        Route::post('/pages/update/{slug}', 'PagesUpdate')->name('PagesUpdate');
+        Route::delete('/pages/delete/{slug}',  'PagesDelete')->name('PagesDelete');
+        Route::post('/pages/activate/{slug}',  'PagesActivate')->name('PagesActivate');
+        Route::post('/pages/disable/{slug}',  'PagesDisable')->name('PagesDisable');
+        Route::get('/pages/submenu/{slug}',  'GetSubMenus')->name('page.getSubmenu');
     });
 
     Route::controller(AboutController::class)->group(function(){
         Route::get('/blog', 'Index')->name('about.index');
         Route::get('/blog/create', 'AboutCreate')->name('AboutCreate');
         Route::post('/blog/store', 'AboutStore')->name('AboutStore');
-        Route::get('/blog/edit/{id}', 'AboutEdit')->name('AboutEdit');
-        Route::post('/blog/update/{id}', 'AboutUpdate')->name('AboutUpdate');
-        Route::get('/blog/delete/{id}', 'AboutDelete')->name('AboutDelete');
-        Route::get('/blog/activate/{id}', 'AboutActivate')->name('AboutActivate');
-        Route::get('/blog/diabled/{id}', 'AboutDisable')->name('AboutDisable');
+        Route::get('/blog/edit/{slug}', 'AboutEdit')->name('AboutEdit');
+        Route::post('/blog/update/{slug}', 'AboutUpdate')->name('AboutUpdate');
+        Route::delete('/blog/delete/{slug}', 'AboutDelete')->name('AboutDelete');
+        Route::post('/blog/activate/{slug}', 'AboutActivate')->name('AboutActivate');
+        Route::post('/blog/diabled/{slug}', 'AboutDisable')->name('AboutDisable');
     });
   
     Route::controller(SliderController::class)->group(function(){
         Route::get('/settings/sliders/index', 'Index')->name('settings.sliders');
         Route::get('/settings/sliders/create', 'CreateSlider')->name('sliderCreate');
         Route::post('/settings/sliders/store', 'StoreSlider')->name('sliderStore');
-        Route::get('/settings/sliders/edit/{id}', 'EditSlider')->name('sliderEdit');
-        Route::post('/settings/sliders/update/{id}', 'UpdateSlider')->name('sliderUpdate');
-        Route::get('/settings/sliders/delete/{id}', 'DeleteSlider')->name('sliderDelete');
-        Route::get('/settings/sliders/activate/{id}', 'ActivateSlider')->name('sliderActivate');
-        Route::get('/settings/sliders/deactivate/{id}', 'DeactivateSlider')->name('sliderDeactivate');
+        Route::get('/settings/sliders/edit/{slug}', 'EditSlider')->name('sliderEdit');
+        Route::post('/settings/sliders/update/{slug}', 'UpdateSlider')->name('sliderUpdate');
+        Route::delete('/settings/sliders/delete/{slug}', 'DeleteSlider')->name('sliderDelete');
+        Route::post('/settings/sliders/activate/{slug}', 'ActivateSlider')->name('sliderActivate');
+        Route::post('/settings/sliders/deactivate/{slug}', 'DeactivateSlider')->name('sliderDeactivate');
     });
 
     Route::controller(SettingsController::class)->group(function(){
@@ -72,9 +70,9 @@ Route::controller(ManagePagesController::class)->group(function(){
         Route::get('/settings/about', 'Abouts')->name('settings.abouts');
         Route::get('/settings/add/testimonial', 'CreateTestimonial')->name('settings.createTestimonial');
         Route::post('/settings/store/testimonial', 'StoreTestimonial')->name('settings.storeTestimonial');
-        Route::get('/settings/edit/testimonial/{id}', 'EditTestimonial')->name('settings.editTestimonial');
-        Route::post('/settings/update/testimonial/{id}', 'UpdateTestimonial')->name('settings.updateTestimonial');
-        Route::get('/settings/delete/testimonial/{id}', 'DeleteTestimonial')->name('settings.deleteTestimonial');
+        Route::get('/settings/edit/testimonial/{slug}', 'EditTestimonial')->name('settings.editTestimonial');
+        Route::post('/settings/update/testimonial/{slug}', 'UpdateTestimonial')->name('settings.updateTestimonial');
+        Route::delete('/settings/delete/testimonial/{slug}', 'DeleteTestimonial')->name('settings.deleteTestimonial');
         Route::post('/settings/update/socials', 'UpdateSocials')->name('settings.updateSocials');
         Route::post('/settings/update/settings', 'UpdateSettings')->name('settings.updateSettings');
         Route::get('/admin/user', 'UserAccount')->name('userAccount');
@@ -83,15 +81,15 @@ Route::controller(ManagePagesController::class)->group(function(){
         Route::get('/website/settings/privacypolicy',  'PrivacyPolicy')->name('settings.privacyPolicy');
         Route::get('/website/settings/privacypolicy/create',  'PrivacyPolicyCreate')->name('settings.createprivacy');
         Route::post('/website/settings/privacypolicy/store',  'PrivacyPolicyStore')->name('settings.storePrivacy');
-        Route::get('/website/settings/edit/privacypolicy/{id}',  'PrivacyPolicyEdit')->name('settings.privaprivacyEdit');
-        Route::post('/website/update/privacypolicy/{id}',  'PrivaprivacyUpdate')->name('settings.privaprivacyUpdate');
-        Route::get('/website/delete/privacypolicy/{id}',  'PrivacyPolicyDelete')->name('settings.privaprivacyDelete');
+        Route::get('/website/settings/edit/privacypolicy/{slug}',  'PrivacyPolicyEdit')->name('settings.privaprivacyEdit');
+        Route::post('/website/update/privacypolicy/{slug}',  'PrivaprivacyUpdate')->name('settings.privaprivacyUpdate');
+        Route::delete('/website/delete/privacypolicy/{slug}',  'PrivacyPolicyDelete')->name('settings.privaprivacyDelete');
         Route::get('/website/settings/terms/conditions',  'TermsConditions')->name('settings.termsConditions');
         Route::get('/website/settings/termsConditions/create',  'TermsConditionsCreate')->name('settings.createtermsConditions');
         Route::post('/website/settings/termsConditions/create',  'TermsConditionsStore')->name('settings.storetermsConditions');
-        Route::get('/website/edit/termsConditions/{id}',  'TermsConditionsEdit')->name('settings.termsConditionsEdit');
-        Route::post('/website/update/termsConditions/{id}',  'TermsConditionsUpdate')->name('settings.termsConditionsUpdate');
-        Route::get('/website/delete/termsConditions/{id}',  'TermsConditionsDelete')->name('settings.termsConditionsDelete');
+        Route::get('/website/edit/termsConditions/{slug}',  'TermsConditionsEdit')->name('settings.termsConditionsEdit');
+        Route::post('/website/update/termsConditions/{slug}',  'TermsConditionsUpdate')->name('settings.termsConditionsUpdate');
+        Route::delete('/website/delete/termsConditions/{slug}',  'TermsConditionsDelete')->name('settings.termsConditionsDelete');
     });
 
   
@@ -105,7 +103,7 @@ Route::controller(HomeController::class)->group(function ()
     Route::get('/', 'Index')->name('users.home');
     Route::get('/about-us', 'AboutUs')->name('users.about-us');
     Route::get('/contact-us', 'ContactUs')->name('users.contact-us'); 
-    Route::post('/contact/form', 'ContactForm')->name('contact-us');
+    Route::post('/contact/form', 'ContactForm')->middleware('throttle:contact')->name('contact-us');
     Route::get('/pages/terms', 'Terms')->name('pages.terms');
     Route::get('/pages/privacypolicy', 'PrivacyPolicy')->name('PrivacyPolicy');
 });
@@ -114,7 +112,7 @@ Route::controller(HomeController::class)->group(function ()
 
 Route::get('/refresh-captcha', function () {
     return response()->json(['captcha' => captcha_src()]);
-})->name('refresh.captcha');
+})->middleware('throttle:forms')->name('refresh.captcha');
 
 
 

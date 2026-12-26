@@ -24,8 +24,8 @@
                     <div class="card">
                         @if ($privacypolicy )
                         <div class="card-body">
-                          <a  href="{{route('admin.settings.privaprivacyEdit', encrypt($privacypolicy->id))}}"  class=" badge badge-info "> Edit Content</a>
-                          &nbsp; &nbsp;  <a  href="{{route('admin.settings.privaprivacyDelete', encrypt($privacypolicy->id))}}" onclick="return confirm('Are you sure, you want to delete this content')" class="badge badge-danger"> Delete Content</a>
+                          <a  href="{{route('admin.settings.privaprivacyEdit', $privacypolicy->slug)}}"  class=" badge badge-info "> Edit Content</a>
+                          &nbsp; &nbsp;  <x-admin-action :action="route('admin.settings.privaprivacyDelete', $privacypolicy->slug)" method="DELETE" confirm="Are you sure, you want to delete this content" class="badge badge-danger">Delete Content</x-admin-action>
                         </h6>
                             
                             <div data-label="Privacy Policy Content Text" class="demo-code-preview">

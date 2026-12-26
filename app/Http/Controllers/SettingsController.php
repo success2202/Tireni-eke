@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use App\Models\User;
 use App\Models\Setting;
 use Illuminate\Support\Facades\Session;
-use App\Models\Privacypolicy;
+use App\Models\PrivacyPolicy;
 use App\Models\TermsCondition;
 class SettingsController extends Controller
 {
@@ -72,20 +72,20 @@ class SettingsController extends Controller
     }
     
 
-    public function EditTestimonial($id){
+    public function EditTestimonial($slug){
         return view('admin.settings.edit_testimony', [
-            'testimonial' => Testimonial::where('id', decrypt($id))->first()
+            'testimonial' => Testimonial::where('slug', $slug)->firstOrFail()
         ])
         ->with('bheading', 'Website Settings')
         ->with('breadcrumb', 'Website Settings');
     }
 
-    public function UpdateTestimonial(Request $request, $id){
+    public function UpdateTestimonial(Request $request, $slug){
         $data = [
             'name' => $request->name,
             'content' => $request->content
         ];
-        $testim = Testimonial::where('id', decrypt($id))->first();
+        $testim = Testimonial::where('slug', $slug)->firstOrFail();
         $testim->fill($data)->save();
         Session::flash('alert', 'success');
         Session::flash('message', 'Testimonial updated Successfully');
@@ -93,8 +93,8 @@ class SettingsController extends Controller
 
     }
 
-    public function DeleteTestimonial($id){
-        $testim = Testimonial::where('id', decrypt($id))->first();
+    public function DeleteTestimonial($slug){
+        $testim = Testimonial::where('slug', $slug)->firstOrFail();
         if($testim){
             $testim->delete();
             Session::flash('alert', 'error');
@@ -186,7 +186,7 @@ class SettingsController extends Controller
 
 
     public function PrivacyPolicy(){
-        $privacypolicy = Privacypolicy::first();
+        $privacypolicy = PrivacyPolicy::first();
         return view('admin.privacy.index')
         ->with('bheading', 'Website Settings')
         ->with('breadcrumb', 'Website Settings')
@@ -194,7 +194,7 @@ class SettingsController extends Controller
     }
 
     public function PrivacyPolicyCreate(){
-        $privacypolicy = Privacypolicy::first();
+        $privacypolicy = PrivacyPolicy::first();
         return view('admin.privacy.create')
         ->with('bheading', 'Website Settings')
         ->with('breadcrumb', 'Website Settings')
@@ -206,25 +206,25 @@ class SettingsController extends Controller
             'content' => $request->content,
         ];
     
-        $record = Privacypolicy::firstOrCreate([], $data);
+        $record = PrivacyPolicy::firstOrCreate([], $data);
     
         Session::flash('alert', 'success');
         Session::flash('message', 'Privacy and Policy created Successfully');
         return back();
     }
 
-    public function PrivacyPolicyEdit($id){
-        $privacypolicy = Privacypolicy::where('id', decrypt($id))->first();
+    public function PrivacyPolicyEdit($slug){
+        $privacypolicy = PrivacyPolicy::where('slug', $slug)->firstOrFail();
         return view('admin.privacy.edit')
         ->with('bheading', 'Website Settings')
         ->with('breadcrumb', 'Website Settings')
         ->with('privacypolicy',  $privacypolicy);
     }
 
-    public function PrivaprivacyUpdate(Request $request, $id)
+    public function PrivaprivacyUpdate(Request $request, $slug)
     {
        
-        $privacypolicy = Privacypolicy::where('id', decrypt($id))->first();
+        $privacypolicy = PrivacyPolicy::where('slug', $slug)->firstOrFail();
        
         $privacypolicy->content = $request->input('content');
        
@@ -234,8 +234,8 @@ class SettingsController extends Controller
         return redirect()->route('admin.settings.privacyPolicy');
     }
 
-    public function PrivacyPolicyDelete($id){
-        $record = Privacypolicy::where('id', decrypt($id))->first();
+    public function PrivacyPolicyDelete($slug){
+        $record = PrivacyPolicy::where('slug', $slug)->firstOrFail();
         if($record){
             $record->delete();
             Session::flash('alert', 'error');
@@ -272,17 +272,17 @@ class SettingsController extends Controller
         return back();
     }
 
-    public function TermsConditionsEdit($id){
-        $termsConditions = TermsCondition::where('id', decrypt($id))->first();
+    public function TermsConditionsEdit($slug){
+        $termsConditions = TermsCondition::where('slug', $slug)->firstOrFail();
         return view('admin.termsConditions.edit')
         ->with('bheading', 'Website Settings')
         ->with('breadcrumb', 'Website Settings')
         ->with('termsConditions',  $termsConditions);
     }
 
-    public function TermsConditionsUpdate(Request $request, $id)
+    public function TermsConditionsUpdate(Request $request, $slug)
     {  
-        $record = TermsCondition::where('id', decrypt($id))->first();
+        $record = TermsCondition::where('slug', $slug)->firstOrFail();
         $record->contnet = $request->input('content');
         $record->save();
         Session::flash('alert', 'success');
@@ -290,8 +290,8 @@ class SettingsController extends Controller
         return redirect()->route('admin.settings.termsConditions');
     }
 
-    public function TermsConditionsDelete($id){
-        $record = TermsCondition::where('id', decrypt($id))->first();
+    public function TermsConditionsDelete($slug){
+        $record = TermsCondition::where('slug', $slug)->firstOrFail();
         if($record){
             $record->delete();
             Session::flash('alert', 'error');

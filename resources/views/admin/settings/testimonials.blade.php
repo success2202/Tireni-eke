@@ -31,8 +31,8 @@
                                                     <i class="fa fa-ellipsis-v"></i>
                                                 </a>
                                                 <div class="dropdown-menu dropdown-menu-right">
-                                                    <a class="dropdown-item" href="{{route('admin.settings.editTestimonial', encrypt($tt->id))}}">Edit</a>
-                                                    <a class="dropdown-item" href="{{route('admin.settings.deleteTestimonial', encrypt($tt->id))}}">Delete</a>
+                                                    <a class="dropdown-item" href="{{route('admin.settings.editTestimonial', $tt->slug)}}">Edit</a>
+                                                    <x-admin-action :action="route('admin.settings.deleteTestimonial', $tt->slug)" method="DELETE" confirm="Are you sure?" class="dropdown-item">Delete</x-admin-action>
                                                 </div>
                                             </div>
                                         </div>

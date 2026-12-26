@@ -59,17 +59,17 @@ class BlogController extends Controller
     }
     }
 
-    public function BlogsEdit($id){
+    public function BlogsEdit($slug){
         return view('admin.blogs.edit', [
-            'blog' => Blog::where('id', decrypt($id))->first(),
+            'blog' => Blog::where('slug', $slug)->firstOrFail(),
             'latest' => Blog::latest()->take(5)->get()
         ])
         ->with('bheading', 'Manage Blogs')
         ->with('breadcrumb', 'Edit Blog Post');
     }
 
-    public function BlogsUpdate(Request $request, $id){
-        $blog = Blog::whereId(decrypt($id))->first();
+    public function BlogsUpdate(Request $request, $slug){
+        $blog = Blog::where('slug', $slug)->firstOrFail();
         try{ 
         if($request->contents){
             $blog->contents = $request->contents;
@@ -97,8 +97,8 @@ class BlogController extends Controller
     }
 
 
-    public function BlogsDelete($id){
-        $blog = Blog::whereId(decrypt($id))->first();
+    public function BlogsDelete($slug){
+        $blog = Blog::where('slug', $slug)->firstOrFail();
         $blog->delete();
         Session::flash('alert', 'error');
         Session::flash('message','Page Deleted successfully');

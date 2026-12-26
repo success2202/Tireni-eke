@@ -54,16 +54,16 @@ class ManagePagesController extends Controller
         return back();
 }
 
-    public function PagesEdit($id){
+    public function PagesEdit($slug){
         return view('admin.pages.edit', [
-            'page' => Services::where('id', decrypt($id))->first()
+            'page' => Services::where('slug', $slug)->firstOrFail()
         ])
         ->with('bheading', 'Manage pages')
         ->with('breadcrumb', 'Edit Page');
 
     }
 
-    public function PagesUpdate(Request $request, $id){
+    public function PagesUpdate(Request $request, $slug){
       
         if($request->title){
             $data['title'] = $request->title;
@@ -78,7 +78,7 @@ class ManagePagesController extends Controller
             $image->move('images',$fileName);
             $data['images'] = $fileName;
         }
-        Services::where('id', decrypt($id))
+        Services::where('slug', $slug)->firstOrFail()
         ->update($data);
         Session::flash('alert', 'success');
         Session::flash('message','Page updated successfully');
@@ -86,8 +86,8 @@ class ManagePagesController extends Controller
         
     }
 
-    public function PagesDelete($id){
-        $page = Services::where('id', decrypt($id))->first();
+    public function PagesDelete($slug){
+        $page = Services::where('slug', $slug)->firstOrFail();
         $page->delete();
         Session::flash('alert', 'error');
         Session::flash('message','Page Deleted successfully');

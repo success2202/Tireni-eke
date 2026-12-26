@@ -24,8 +24,8 @@
                     <div class="card">
                         @if ($termscondition )
                         <div class="card-body">
-                          <a  href="{{route('admin.settings.termsConditionsEdit', encrypt($termscondition->id))}}"  class=" badge badge-info "> Edit Content</a>
-                          &nbsp; &nbsp;  <a  href="{{route('admin.settings.termsConditionsDelete', encrypt($termscondition->id))}}" onclick="return confirm('Are you sure, you want to delete this content')" class="badge badge-danger"> Delete Content</a>
+                          <a  href="{{route('admin.settings.termsConditionsEdit', $termscondition->slug)}}"  class=" badge badge-info "> Edit Content</a>
+                          &nbsp; &nbsp;  <x-admin-action :action="route('admin.settings.termsConditionsDelete', $termscondition->slug)" method="DELETE" confirm="Are you sure, you want to delete this content" class="badge badge-danger">Delete Content</x-admin-action>
                         </h6>
                             
                             <div data-label="Terms and Conditions Content Text" class="demo-code-preview">

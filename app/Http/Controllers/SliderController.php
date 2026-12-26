@@ -49,16 +49,16 @@ class SliderController extends Controller
     }
 
    
-    public function EditSlider($id){
-        $slider = Slider::where('id', decrypt($id))->first();
+    public function EditSlider($slug){
+        $slider = Slider::where('slug', $slug)->firstOrFail();
         return view('admin.settings.edit_sliders',['slider'  => $slider])
         ->with('bheading', 'Website Settings')
         ->with('breadcrumb', 'Website Settings');
     }
 
-    public function UpdateSlider(Request $request, $id){
+    public function UpdateSlider(Request $request, $slug){
 
-        $sl = Slider::where('id', decrypt($id))->first();
+        $sl = Slider::where('slug', $slug)->firstOrFail();
         
         if($request->file('image')){
             $image = $request->file('image');
@@ -80,8 +80,8 @@ class SliderController extends Controller
         return back();
     }
 
-    public function DeleteSlider($id){
-        $slider = Slider::where('id', decrypt($id))->first();
+    public function DeleteSlider($slug){
+        $slider = Slider::where('slug', $slug)->firstOrFail();
         if($slider){
             $slider->delete();
             \Session::flash('alert', 'error');
@@ -93,16 +93,16 @@ class SliderController extends Controller
         return back();
     }
 
-    public function ActivateSlider($id){
-        $slid = Slider::where('id', decrypt($id))->first();
+    public function ActivateSlider($slug){
+        $slid = Slider::where('slug', $slug)->firstOrFail();
         $slid->update(['status' => 1]);
         \Session::flash('alert', 'success');
         \Session::flash('alert', 'Slider Activated Successfully');
         return back();
     }
     
-    public function DeactivateSlider($id){
-        $slid = Slider::where('id', decrypt($id))->first();
+    public function DeactivateSlider($slug){
+        $slid = Slider::where('slug', $slug)->firstOrFail();
         $slid->update(['status' => null]);
         \Session::flash('alert', 'error');
         \Session::flash('alert', 'Slider Deactivated Successfully');

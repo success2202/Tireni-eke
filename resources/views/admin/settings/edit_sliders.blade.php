@@ -24,7 +24,7 @@
                         <div class="app-lists">
                             <ul class="list-group list-group-flush">
                              
-                                <form action="{{route('admin.sliderUpdate', encrypt($slider->id))}}" method="post" enctype="multipart/form-data">
+                                <form action="{{route('admin.sliderUpdate', $slider->slug)}}" method="post" enctype="multipart/form-data">
                                     @csrf
                                     <li class="list-group-item">
                                         <div class="flex-grow-1 min-width-0">

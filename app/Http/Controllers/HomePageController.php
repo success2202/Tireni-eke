@@ -35,17 +35,17 @@ class HomePageController extends Controller
         return view('users.about');
     }
 
-    public function BlogDetails($id)
+    public function BlogDetails($slug)
     {
         return view('users.blog_details')
-        ->with('blog', Blog::where('id', decrypt($id))->first())
+        ->with('blog', Blog::where('slug', $slug)->firstOrFail())
         ->with('blogs', Blog::latest()->get());
     }
 
-    public function Services($service)
+    public function Services($slug)
     {
         return view('users.services')
-        ->with('service', Services::where('id', decrypt($service))->first());
+        ->with('service', Services::where('slug', $slug)->firstOrFail());
     }
 
     public function ContactUs()

@@ -25,7 +25,7 @@
                     <div class="app-content-overlay"></div>
                     <div class="card card-body app-content-body">
                         <div class="app-lists">
-                            <form action="{{ route('admin.settings.termsConditionsUpdate', encrypt($termsConditions->id)) }}" method="POST">
+                            <form action="{{ route('admin.settings.termsConditionsUpdate', $termsConditions->slug) }}" method="POST">
                             @csrf
                             <ul class="list-group list-group-flush">
                                 

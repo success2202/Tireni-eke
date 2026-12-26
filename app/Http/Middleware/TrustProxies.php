@@ -25,4 +25,16 @@ class TrustProxies extends Middleware
         Request::HEADER_X_FORWARDED_PORT |
         Request::HEADER_X_FORWARDED_PROTO |
         Request::HEADER_X_FORWARDED_AWS_ELB;
+
+    /**
+     * Get the trusted proxies from config/security.php.
+     *
+     * @return array<int, string>|string|null
+     */
+    protected function proxies()
+    {
+        $proxies = config('security.trusted_proxies');
+
+        return $proxies === 'cloudflare' ? config('security.cloudflare_ips') : ($proxies ?: null);
+    }
 }

@@ -12,7 +12,11 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Loaded once per request instead of once for every view and partial.
+        $this->app->scoped('site.shared', fn () => [
+            'settings' => Setting::latest()->first(),
+            'site_services' => Services::latest()->get(),
+        ]);
     }
 
     /**
@@ -22,8 +26,7 @@ class AppServiceProvider extends ServiceProvider
     {
         //
          view()->composer('*', function($view){
-            $view->with('settings', Setting::latest()->first());
-            $view->with('site_services', Services::latest()->get());
+            $view->with($this->app->make('site.shared'));
             });
     }
 }
